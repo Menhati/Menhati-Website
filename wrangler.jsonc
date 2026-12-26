@@ -1,0 +1,8 @@
+{
+  // Tells Cloudflare to publish the built pages as they are. Without this file its
+  // deploy tool guesses, tries to install an adapter that needs a newer Astro, and fails.
+  "name": "menhati-website",
+  "compatibility_date": "2026-12-17",
+  "keep_vars": true,
+  "assets": { "directory": "./dist" }
+}
