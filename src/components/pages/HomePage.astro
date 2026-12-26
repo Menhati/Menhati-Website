@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import ScholarshipCard from '../ScholarshipCard.astro';
 import CardCover from '../CardCover.astro';
-import HeroChat from '../HeroChat.astro';
+import HeroButtons from '../HeroButtons.astro';
 import Journey from '../Journey.astro';
 import IntroVideo from '../IntroVideo.astro';
 import StartChat from '../StartChat.astro';
@@ -42,10 +42,7 @@ const promises = ([1, 2, 3, 4] as const).map((n) => ({
         <h1 class="font-bold text-[2.125rem] !leading-[1.4] sm:text-[clamp(2.75rem,5.6vw,4.25rem)] sm:!leading-[1.35]">{t('hero.title')}</h1>
         <p class="lede mt-4 sm:mt-5 max-w-[35rem] mx-auto sm:text-lg">{t('hero.sub')}</p>
 
-        <div class="mt-7 sm:mt-9 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-5 gap-y-3">
-          <HeroChat />
-          <a href={L('/quiz')} class="btn btn-line max-[480px]:w-full sm:!min-h-[4.5rem] !rounded-[2.25rem] text-[1.0625rem]">{t('nav.quiz')}</a>
-        </div>
+        <div class="mt-7 sm:mt-9"><HeroButtons /></div>
       </div>
 
       <ul class="fan mt-12 sm:mt-16">

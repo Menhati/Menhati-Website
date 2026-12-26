@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { social } from '../lib/site';
+import SocialLinks from './SocialLinks.astro';
 import { getLangFromUrl, useTranslations, localizePath } from '../lib/i18n';
 
 const lang = getLangFromUrl(Astro.url);
@@ -14,7 +14,7 @@ const links = [
 ---
 
 <footer class="pattern-side bg-night-950/70 mt-8 border-t border-white/10 text-snow-300">
-  <div class="max-w-6xl mx-auto px-5 py-12 grid gap-10 md:grid-cols-3">
+  <div class="max-w-6xl mx-auto px-5 py-12 grid gap-10 md:grid-cols-[1.15fr_0.6fr_1.35fr]">
     <div>
       <div class="mb-4"><Logo height={38} /></div>
       <p class="text-[0.9375rem] leading-[2] max-w-sm">
@@ -33,15 +33,7 @@ const links = [
 
     <div>
       <p class="font-semibold text-snow mb-3">{t('footer.follow')}</p>
-      <ul class="space-y-1 text-[0.9375rem]">
-        {social.map((s) => (
-          <li>
-            <a href={s.href} target="_blank" rel="noopener" class="inline-block py-1 hover:text-gold-300 transition-colors">
-              {lang === 'en' ? s.labelEn : s.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <SocialLinks />
     </div>
   </div>
 
