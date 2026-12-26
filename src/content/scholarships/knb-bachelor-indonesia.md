@@ -4,6 +4,7 @@ major: "جميع التخصصات"
 country: "إندونيسيا"
 awardValue: "تمويل كامل يشمل الرسوم الدراسية، وبدل معيشة شهري، وتأمين صحي، وتذكرة طيران ذهاب وإياب، ودورة تمهيدية لتعلم اللغة الإندونيسية"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "insurance", "flight", "language"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-03-31

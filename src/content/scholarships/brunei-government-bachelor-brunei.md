@@ -4,6 +4,7 @@ major: "متعدد التخصصات حسب الجامعة والبرنامج"
 country: "بروناي"
 awardValue: "إعفاء كامل من الرسوم الدراسية، تذكرة طيران ذهاب وعودة، بدل شهري وبدل وجبات، سكن جامعي، بدل كتب، وتأمين صحي شامل"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "housing", "insurance", "flight", "meals", "books"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-02-15

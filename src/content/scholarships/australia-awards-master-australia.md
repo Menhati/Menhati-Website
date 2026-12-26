@@ -4,6 +4,7 @@ major: "متعددة التخصصات حسب أولويات التنمية ال�
 country: "أستراليا"
 awardValue: "تغطية كاملة للرسوم الدراسية، بدل معيشة شهري، تذكرة سفر، تأمين صحي، ودعم أكاديمي إضافي"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "insurance", "flight"]
 degreeLevel: "master"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-04-30

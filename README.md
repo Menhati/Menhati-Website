@@ -144,8 +144,7 @@ Every push to `main` (including CMS commits) triggers an automatic rebuild.
 - [x] ~~Replace the placeholder WhatsApp number~~ — `src/lib/site.ts` now holds the real number
       (`601156994406`), used by the floating button, navbar, footer, every scholarship CTA and the
       lead form.
-- [ ] Confirm the social links in `src/lib/site.ts` point at the real accounts (still the
-      scaffold `t.me/menhati`, `instagram.com/menhati`, … handles).
+- [x] ~~Confirm the social links~~ — `src/lib/site.ts` holds the real accounts (2026-12-26).
 - [ ] Set the real GitHub repo in `public/admin/config.yml` and finish OAuth setup.
 - [ ] Add `public/og-default.png` (1200×630) — referenced for social sharing previews.
 - [ ] Wire up lead delivery (section 4) so the team gets notified.

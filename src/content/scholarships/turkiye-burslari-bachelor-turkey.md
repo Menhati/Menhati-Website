@@ -4,6 +4,7 @@ major: "جميع التخصصات"
 country: "تركيا"
 awardValue: "دعم مالي شهري + رسوم دراسية + سكن جامعي + تأمين صحي، بالإضافة إلى سنة تحضيرية لتعلم اللغة التركية عند الحاجة"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "housing", "insurance", "language"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-02-20

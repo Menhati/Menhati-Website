@@ -4,6 +4,7 @@ major: "جميع التخصصات، حسب البرنامج والجامعة ا�
 country: "هولندا"
 awardValue: "منحة نقدية بقيمة 5000 يورو تُصرف خلال السنة الأولى من الدراسة (تمويل جزئي، لا تغطي كامل الرسوم الدراسية)"
 fundingType: "partial"
+covers: ["cash"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-02-01

@@ -4,6 +4,7 @@ major: "العلوم التطبيقية والتقنية العالية"
 country: "دول متعددة (وفق معايير البنك الإسلامي للتنمية)"
 awardValue: "منحة كاملة تغطي الرسوم الدراسية والبدل الشهري وفق شروط برنامج الجدارة (Merit Scholarship Programme)"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend"]
 degreeLevel: "phd"
 fieldCategories: ["علوم طبيعية وتطبيقية", "هندسة وتقنية المعلومات"]
 deadline: 2026-01-31

@@ -3,14 +3,15 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { dialTicks } from '../lib/dial';
 import { getLangFromUrl, useTranslations, languages, canonicalPath, localizePath } from '../lib/i18n';
 
 interface Props {
   title: string;
   description?: string;
   ogImage?: string;
-  /** Set on pages that render their own mobile sticky CTA bar, so the floating
-   *  WhatsApp button lifts above it instead of overlapping. */
+  /** Set on pages that render their own mobile sticky CTA bar, which
+   *  replaces the floating WhatsApp button there. */
   hasMobileCta?: boolean;
 }
 
@@ -26,12 +27,8 @@ const canonical = canonicalPath(Astro.url.pathname);
 const arHref = new URL(localizePath(canonical, 'ar'), Astro.site);
 const enHref = new URL(localizePath(canonical, 'en'), Astro.site);
 
-// Arabic uses Tajawal/Cairo; English gets a Latin family instead of forcing
-// Arabic webfonts to render Latin text (which looks off at body sizes).
-const fontHref =
-  lang === 'ar'
-    ? 'https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&family=Cairo:wght@400;500;600;700&display=swap'
-    : 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
+// One family for both languages: Alexandria draws Arabic and Latin to match.
+const fontHref = 'https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap';
 ---
 
 <!DOCTYPE html>
@@ -57,15 +54,20 @@ const fontHref =
   <meta property="og:image" content={new URL(ogImage, Astro.site)} />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <meta name="theme-color" content="#060E1A" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>{title} | {t('site.name')}</title>
 </head>
 <body class="min-h-screen flex flex-col">
+  <!-- The 60 unlit ticks every countdown dial draws from -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="dial-ticks" viewBox="0 0 500 500"><path d={dialTicks(60)} fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" /></symbol>
+  </svg>
   <Navbar />
   <main class="flex-1">
     <slot />
   </main>
   <Footer />
-  <WhatsAppButton liftOnMobile={hasMobileCta} />
+  <WhatsAppButton hideOnMobile={hasMobileCta} />
 </body>
 </html>

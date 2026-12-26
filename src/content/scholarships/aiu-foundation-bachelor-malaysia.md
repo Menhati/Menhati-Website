@@ -5,6 +5,7 @@ country: "ماليزيا"
 university: "الجامعة الدولية البخارية (Albukhary International University)"
 awardValue: "دعم كامل يشمل الرسوم الدراسية والسكن والوجبات، أو دعم جزئي حسب تقييم الحالة"
 fundingType: "fully-funded"
+covers: ["tuition", "housing", "meals"]
 degreeLevel: "bachelor"
 fieldCategories: ["إدارة أعمال واقتصاد", "هندسة وتقنية المعلومات", "إعلام واتصال", "تربية وتعليم"]
 deadline: 2026-07-31

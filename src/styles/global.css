@@ -4,44 +4,38 @@
 
 @layer base {
   html {
-    font-family: 'Cairo', sans-serif;
+    font-family: theme('fontFamily.body');
     scroll-behavior: smooth;
-    background-color: #F8FAFC;
-    color: #0F172A;
+    color-scheme: dark;
+    background-color: theme('colors.night.950');
+    color: theme('colors.snow.DEFAULT');
     /* Arabic script needs more leading than Latin to stay comfortable to read */
     line-height: 1.9;
     -webkit-text-size-adjust: 100%;
   }
+  html[lang='en'] { line-height: 1.7; }
 
-  h1, h2, h3, h4, .font-display {
-    font-family: 'Tajawal', sans-serif;
-    line-height: 1.4;
+  /* The night is never one flat colour: wide pools of light take turns down the page */
+  body {
+    background:
+      radial-gradient(ellipse 60rem 44rem at 96% 50%, rgb(38 84 168 / 0.34), transparent 70%) 0 100px / 100% 2200px repeat-y,
+      radial-gradient(ellipse 56rem 42rem at 4% 50%, rgb(24 92 122 / 0.32), transparent 70%) 0 1200px / 100% 2200px repeat-y,
+      linear-gradient(#081426, #0A1830);
+  }
+
+  h1, h2, h3, h4 {
+    line-height: 1.5;
     text-wrap: balance;
   }
+  :where(html[lang='en']) :is(h1, h2, h3, h4) { line-height: 1.3; letter-spacing: -0.01em; }
 
-  /* English uses a Latin family and slightly tighter leading — 1.9 is right for
-     Arabic but reads as over-spaced for Latin text. */
-  html[lang='en'] {
-    font-family: 'Inter', system-ui, sans-serif;
-    line-height: 1.7;
-  }
-  html[lang='en'] h1,
-  html[lang='en'] h2,
-  html[lang='en'] h3,
-  html[lang='en'] h4,
-  html[lang='en'] .font-display {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.015em;
-  }
-  html[lang='en'] .font-body {
-    font-family: 'Inter', system-ui, sans-serif;
-  }
+  /* `hidden` always wins over a display class */
+  [hidden] { display: none !important; }
 
-  /* Consistent, visible keyboard focus everywhere */
   :focus-visible {
-    outline: 2px solid theme('colors.gold.500');
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline: 2px solid theme('colors.gold.300');
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
   ::selection {
@@ -59,175 +53,117 @@
   }
 }
 
+@layer components {
+  .title { @apply font-bold text-[1.625rem] sm:text-[2.25rem]; }
+  .lede { @apply text-snow-300 leading-[2]; }
+
+  /* A pane of night glass: one hairline of light, no border colour of its own */
+  .panel {
+    @apply rounded-[28px];
+    background-color: rgb(130 165 230 / 0.08);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[3.25rem] px-7 rounded-2xl font-semibold leading-tight text-center transition-colors;
+  }
+  .btn-gold { @apply bg-gold-300 text-navy-900 hover:bg-gold-200; }
+  .btn-line { @apply border border-white/25 text-snow hover:border-gold-300 hover:text-gold-200; }
+  /* Green means one thing on this site: this opens WhatsApp */
+  .btn-wa { @apply bg-wa text-wa-ink hover:bg-wa-hover; }
+
+  .chip { @apply inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[10px] bg-white/[0.08] text-snow-200 text-[0.8125rem] font-medium leading-snug; }
+  .chip-gold { @apply bg-gold-300/[0.16] text-[#F0D691]; }
+
+  .field-label { @apply block text-sm text-snow-300 mb-2; }
+  .field {
+    @apply w-full min-h-[3rem] rounded-xl border border-white/20 bg-night-900 px-3.5 py-2.5 text-base sm:text-[0.9375rem] text-snow
+           placeholder:text-snow-300/70 hover:border-white/35 focus:border-gold-300 focus:outline-none transition-colors;
+  }
+  .field[aria-invalid='true'] { @apply border-closing; }
+}
+
 @layer utilities {
-  .tabular {
-    font-variant-numeric: tabular-nums;
+  .tabular { font-variant-numeric: tabular-nums; }
+  .measure { max-width: 62ch; }
+
+  /* Moonlight behind the first thing on a page, showing the star pattern it falls on */
+  .glow { position: relative; isolation: isolate; }
+  .glow::before, .glow::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .glow::before {
+    width: min(1250px, 100%);
+    height: 860px;
+    background: radial-gradient(closest-side, rgb(52 108 205 / 0.55), rgb(6 14 26 / 0));
+  }
+  .glow::after {
+    width: 100%;
+    height: min(960px, 100%);
+    background: url('/images/pattern.svg') center top / 120px;
+    opacity: 0.3;
+    /* Quiet behind the words, clearest around them, gone at the edges */
+    mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, rgb(0 0 0 / 0.22) 30%, #000 68%, transparent);
   }
 
-  /* Readable measure for long-form Arabic body copy */
-  .measure {
-    max-width: 68ch;
-  }
+  @media (max-width: 640px) { .glow::after { background-size: 96px; opacity: 0.22; } }
 
-  /* Glassmorphism Surfaces */
-  .glass-card {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(226, 232, 240, 0.8);
+  /* The same pattern coming in from one side of a section */
+  .pattern-side { position: relative; isolation: isolate; }
+  .pattern-side::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/images/pattern.svg') center / 120px;
+    opacity: 0.24;
+    mask-image: linear-gradient(to left, #000, transparent 45%);
   }
+  [dir='ltr'] .pattern-side::before { mask-image: linear-gradient(to right, #000, transparent 45%); }
 
-  .glass-dark {
-    background: rgba(10, 27, 48, 0.85);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  /* Subtle Ambient Background Texture */
-  .bg-radial-glow {
-    background-image: radial-gradient(circle at 50% 0%, rgba(200, 155, 60, 0.15) 0%, transparent 60%);
-  }
-
-  .pattern-lattice {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23DEBB68' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M28 4 34 16 46 10 40 22 52 28 40 34 46 46 34 40 28 52 22 40 10 46 16 34 4 28 16 22 10 10 22 16Z'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 56px 56px;
-  }
-
-  /* Certificate-corner clip, kept for the seal motif */
-  .seal-notch {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-  }
-
-  /* Staggered card entrance. Pure CSS with fill-mode both so content is never
-     left invisible if the animation never runs (e.g. backgrounded tab). */
-  .card-in {
-    animation: card-in 0.5s ease both;
-  }
+  /* fill-mode both, so cards are never left invisible if it doesn't run */
+  .card-in { animation: card-in 0.5s ease both; }
 }
 
 @keyframes card-in {
   from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Markdown body styling ───────────────────────────────────────────────
-   Used by scholarship detail pages for the rendered markdown. Lives here
-   rather than in a page's <style> block so a page rewrite can't silently
-   drop it and leave the content unstyled. No typography plugin installed,
-   so this is the real styling layer. */
-.mh-prose p {
-  font-family: 'Cairo', sans-serif;
-  font-size: 0.975rem;
-  line-height: 2.05;
-  color: #3a3f47;
-  margin: 0 0 1.15rem;
-}
-.mh-prose p:last-child { margin-bottom: 0; }
-
-.mh-prose strong {
-  font-weight: 700;
-  color: #0A1B30;
-}
-
-.mh-prose h2 {
-  font-family: 'Tajawal', sans-serif;
-  font-weight: 800;
-  font-size: 1.15rem;
-  color: #0A1B30;
-  margin: 2.25rem 0 1rem;
-  padding-inline-start: 0.85rem;
-  border-inline-start: 3px solid #C89B3C;
-}
+/* ── Markdown body of the scholarship pages ─────────────────────────────── */
+.mh-prose :is(p, li) { color: theme('colors.snow.200'); font-size: 1rem; line-height: 2.05; }
+html[lang='en'] .mh-prose :is(p, li) { line-height: 1.8; }
+.mh-prose p { margin: 0 0 1.15rem; }
+.mh-prose > :last-child { margin-bottom: 0; }
+.mh-prose strong { font-weight: 600; color: #fff; }
+.mh-prose h2 { font-weight: 700; font-size: 1.3rem; margin: 2.5rem 0 1rem; }
 .mh-prose h2:first-child { margin-top: 0; }
-
-.mh-prose ul {
-  list-style: none;
-  margin: 0 0 1.15rem;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-}
-.mh-prose ul li {
-  position: relative;
-  padding-inline-start: 1.9rem;
-  font-family: 'Cairo', sans-serif;
-  font-size: 0.925rem;
-  line-height: 1.85;
-  color: #3a3f47;
-}
-.mh-prose ul li::before {
-  content: "✓";
+.mh-prose :is(ul, ol) { list-style: none; margin: 0 0 1.15rem; padding: 0; display: grid; gap: 0.7rem; }
+.mh-prose li { position: relative; padding-inline-start: 2.3rem; }
+.mh-prose li::before {
   position: absolute;
   inset-inline-start: 0;
-  top: 0.28em;
-  width: 1.3rem;
-  height: 1.3rem;
-  border-radius: 9999px;
-  background: #F4E7C6;
-  color: #96712A;
-  font-size: 0.68rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mh-prose ol {
-  list-style: none;
-  counter-reset: mh-step;
-  margin: 0 0 1.15rem;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-.mh-prose ol li {
-  counter-increment: mh-step;
-  position: relative;
-  padding-inline-start: 2.1rem;
-  font-family: 'Cairo', sans-serif;
-  font-size: 0.925rem;
-  line-height: 1.85;
-  color: #3a3f47;
-}
-.mh-prose ol li::before {
-  content: counter(mh-step, arabic-indic);
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0.1em;
+  top: 0.3em;
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: 9999px;
-  background: #D3DEEA;
-  color: #152E4F;
-  font-family: 'Tajawal', sans-serif;
-  font-weight: 800;
-  font-size: 0.72rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  background: rgb(222 187 104 / 0.16);
+  color: #F0D691;
 }
-
-.mh-prose a {
-  color: #96712A;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* Latin equivalents for the markdown body on the English site */
-html[lang='en'] .mh-prose p,
-html[lang='en'] .mh-prose ul li,
-html[lang='en'] .mh-prose ol li {
-  font-family: 'Inter', system-ui, sans-serif;
-  line-height: 1.75;
-}
-html[lang='en'] .mh-prose h2 {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-}
-/* Ordered lists use Arabic-Indic numerals in Arabic; Latin digits in English */
-html[lang='en'] .mh-prose ol li::before {
-  content: counter(mh-step);
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-}
+.mh-prose ul li::before { content: '✓'; }
+.mh-prose ol { counter-reset: mh-step; }
+.mh-prose ol li { counter-increment: mh-step; }
+.mh-prose ol li::before { content: counter(mh-step, arabic-indic); }
+html[lang='en'] .mh-prose ol li::before { content: counter(mh-step); }
+.mh-prose a { color: theme('colors.gold.300'); text-decoration: underline; text-underline-offset: 4px; }

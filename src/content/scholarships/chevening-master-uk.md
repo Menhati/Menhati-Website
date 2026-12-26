@@ -4,6 +4,7 @@ major: "أي تخصص متاح لدرجة ماجستير في جامعة بري�
 country: "المملكة المتحدة"
 awardValue: "تغطية كاملة للرسوم الدراسية، بدل معيشة شهري، تذكرة سفر، رسوم التأشيرة، وبدلات وصول ومغادرة"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "flight", "visa"]
 degreeLevel: "master"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-10-06

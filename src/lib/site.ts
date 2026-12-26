@@ -1,10 +1,6 @@
 /**
  * Single source of truth for contact details and social links.
- *
- * ⚠️ The WhatsApp number below is still the scaffold PLACEHOLDER.
- * Replace `whatsappNumber` with Menhati's real number before going live —
- * it is used by the floating button, the footer, every scholarship page CTA,
- * and the lead-capture form.
+ * `whatsappNumber` feeds every WhatsApp button on the site and the lead form.
  */
 
 /** International format, digits only, no "+" or spaces. */
@@ -12,15 +8,23 @@ export const whatsappNumber = '601156994406';
 
 export const contactEmail = 'info@menhati.com';
 
+/** Accounts confirmed by the owner on 2026-12-26. */
 export const social = [
-  { label: 'واتساب', href: `https://wa.me/${whatsappNumber}` },
-  { label: 'تيليجرام', href: 'https://t.me/menhati' },
-  { label: 'إنستغرام', href: 'https://instagram.com/menhati' },
-  { label: 'فيسبوك', href: 'https://facebook.com/menhati' },
-  { label: 'يوتيوب', href: 'https://youtube.com/@menhati' },
+  { label: 'واتساب', labelEn: 'WhatsApp', href: `https://wa.me/${whatsappNumber}` },
+  { label: 'قناة واتساب', labelEn: 'WhatsApp channel', href: 'https://whatsapp.com/channel/0029VbCRa4B5a2427uSmCS0r' },
+  { label: 'تيليجرام', labelEn: 'Telegram', href: 'https://t.me/Menhatiofficial' },
+  { label: 'إنستغرام', labelEn: 'Instagram', href: 'https://www.instagram.com/minhati10' },
+  { label: 'فيسبوك', labelEn: 'Facebook', href: 'https://www.facebook.com/share/1HsgFffJst/' },
+  { label: 'يوتيوب', labelEn: 'YouTube', href: 'https://www.youtube.com/@Menhati_official' },
 ];
 
 /** Build a wa.me link with a pre-filled Arabic message. */
 export function whatsappLink(message: string): string {
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
+
+/**
+ * Introduction video for the homepage: the part after `v=` in its YouTube link.
+ * While empty, the video section doesn't appear.
+ */
+export const introVideo: string = '';

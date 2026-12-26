@@ -4,6 +4,7 @@ major: "جميع التخصصات (14 مجالًا دراسيًا، من الط�
 country: "روسيا"
 awardValue: "تغطية كاملة للرسوم الدراسية + بدل شهري (يختلف حسب الجامعة المستضيفة) — يتحمل الطالب تكاليف السفر والسكن والتأمين والمعيشة"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-11-01

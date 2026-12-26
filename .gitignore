@@ -3,3 +3,6 @@ dist/
 .astro/
 .env
 .DS_Store
+
+# Scholarship research stays local: this repo is public
+research/

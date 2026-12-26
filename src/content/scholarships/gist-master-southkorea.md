@@ -5,6 +5,7 @@ country: "كوريا الجنوبية"
 university: "معهد غوانغجو للعلوم والتكنولوجيا (Gwangju Institute of Science and Technology - GIST)"
 awardValue: "منحة تلقائية كاملة لجميع الطلاب الدوليين المقبولين، تشمل الإعفاء من الرسوم الدراسية، بدل شهري للمعيشة، السكن، التأمين الصحي، ودعم تذكرة الطيران"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "housing", "insurance", "flight"]
 degreeLevel: "master"
 fieldCategories: ["علوم طبيعية وتطبيقية", "هندسة وتقنية المعلومات"]
 deadline: 2026-04-10

@@ -5,6 +5,7 @@ country: "رومانيا"
 university: "جامعة ترانسيلفانيا في براشوف (Transilvania University of Brașov)"
 awardValue: "إعفاء كامل من الرسوم الدراسية (شاملاً رسوم التسجيل والتخرج) + سكن جامعي مجاني طوال العام + بدل شهري 800 ليو روماني (نحو 160 يورو)"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "housing"]
 degreeLevel: "master"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-04-10

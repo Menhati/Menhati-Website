@@ -1,0 +1,27 @@
+---
+/** The green button that opens a WhatsApp chat with the message already written. */
+import { whatsappGlyph } from '../lib/logo';
+import { whatsappLink } from '../lib/site';
+import { getLangFromUrl, useTranslations } from '../lib/i18n';
+
+interface Props {
+  /** What the visitor will send. Defaults to a general question. */
+  message?: string;
+  label: string;
+  /** Marks a large button: the floating one steps aside while it is on screen. */
+  main?: boolean;
+  iconSize?: number;
+  class?: string;
+  id?: string;
+}
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+const { message = t('wa.general'), label, main = false, iconSize = 22, class: className = '', id } = Astro.props;
+---
+
+<a id={id} href={whatsappLink(message)} target="_blank" rel="noopener" data-wa-main={main || undefined} class={`btn btn-wa ${className}`}>
+  <svg width={iconSize} height={iconSize} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0">
+    <path d={whatsappGlyph} />
+  </svg>
+  <span><slot>{label}</slot></span>
+</a>

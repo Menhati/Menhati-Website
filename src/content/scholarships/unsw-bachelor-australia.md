@@ -5,6 +5,7 @@ country: "أستراليا"
 university: "جامعة نيو ساوث ويلز سيدني (UNSW Sydney)"
 awardValue: "منح تتراوح من 5,000 دولار أسترالي إلى تغطية كاملة للرسوم الدراسية، حسب البرنامج والمنحة المحددة"
 fundingType: "partial"
+covers: ["discount"]
 degreeLevel: "bachelor"
 fieldCategories: ["إدارة أعمال واقتصاد", "قانون"]
 deadline: 2026-06-18

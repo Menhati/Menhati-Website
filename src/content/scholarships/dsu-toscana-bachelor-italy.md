@@ -4,6 +4,7 @@ major: "جميع التخصصات في جامعات إقليم توسكانا"
 country: "إيطاليا"
 awardValue: "دعم مالي نقدي يختلف حسب الوضع الاقتصادي وحالة السكن + وجبات مجانية + سكن جامعي مجاني للفائزين (أو بمقابل شهري مخفّض لغير الفائزين المؤهلين) + إعفاء من الرسوم الجامعية الإقليمية"
 fundingType: "fully-funded"
+covers: ["tuition", "cash", "housing", "meals"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-09-07

@@ -74,6 +74,18 @@ export function daysUntil(deadline: Date, now: number = Date.now()): number {
   return Math.ceil((deadline.valueOf() - now) / 86_400_000);
 }
 
+/** Open through the deadline day itself. */
+export function isOpen(deadline: Date, now: number = Date.now()): boolean {
+  return daysUntil(deadline, now) >= 0;
+}
+
+/** Open ones first, soonest deadline on top; then the most recently closed. */
+export function byDeadline(a: { data: { deadline: Date } }, b: { data: { deadline: Date } }): number {
+  const [da, db] = [a.data.deadline, b.data.deadline];
+  if (isOpen(da) !== isOpen(db)) return isOpen(da) ? -1 : 1;
+  return isOpen(da) ? da.valueOf() - db.valueOf() : db.valueOf() - da.valueOf();
+}
+
 export function statusOf(deadline: Date, now: number = Date.now()): ScholarshipStatus {
   const days = daysUntil(deadline, now);
   if (days < 0) return 'closed';
@@ -130,8 +142,8 @@ export function countScholarships(n: number, lang: Lang = defaultLang): string {
   if (lang === 'en') return n === 1 ? '1 scholarship' : `${n} scholarships`;
   if (n === 1) return 'منحة واحدة';
   if (n === 2) return 'منحتان';
-  if (n >= 3 && n <= 10) return `${n} منح`;
-  return `${n} منحة`;
+  if (n >= 3 && n <= 10) return `${digits(n, 'ar')} منح`;
+  return `${digits(n, 'ar')} منحة`;
 }
 
 /** "يوم واحد" / "يومان" / "٥ أيام" / "٨٢ يوم" — Arabic counted-noun rules. */
@@ -142,6 +154,10 @@ export function daysLabel(n: number, lang: Lang = defaultLang): string {
   if (n >= 3 && n <= 10) return `${digits(n, 'ar')} أيام`;
   return `${digits(n, 'ar')} يوم`;
 }
+
+/** What a scholarship can cover, in the order the cards show it. */
+export const coverKinds = ['tuition', 'discount', 'stipend', 'cash', 'housing', 'insurance', 'flight', 'meals', 'books', 'visa', 'language'] as const;
+export type Cover = (typeof coverKinds)[number];
 
 /** Short countdown text for the badge shown on each card. */
 export function countdownLabel(

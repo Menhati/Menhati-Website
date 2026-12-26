@@ -4,6 +4,7 @@ major: "جميع التخصصات"
 country: "روسيا"
 awardValue: "تغطية كاملة للرسوم الدراسية طوال مدة الدراسة + سنة تحضيرية لتعلم اللغة الروسية عند الحاجة (لا تشمل تذاكر السفر أو التأمين الصحي بشكل موحّد)"
 fundingType: "fully-funded"
+covers: ["tuition", "language"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-01-15

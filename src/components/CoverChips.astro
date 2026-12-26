@@ -1,0 +1,46 @@
+---
+/** What the scholarship gives, in one or two words each. The full text lives on its page. */
+import type { Cover } from '../lib/scholarship';
+import { formatNumber, getLangFromUrl, useTranslations } from '../lib/i18n';
+
+interface Props {
+  fundingType: 'fully-funded' | 'partial';
+  covers: Cover[];
+  /** Show at most this many, then "+2". */
+  max?: number;
+}
+
+const { fundingType, covers, max = 99 } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const icons: Record<Cover, string> = {
+  tuition: 'M3 9l9-4 9 4-9 4zM7 11.500v4c2 2 8 2 10 0v-4',
+  discount: 'M6 18L18 6M7.500 9a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM16.500 18a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z',
+  stipend: 'M3 7h18v11H3zM12 15a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',
+  cash: 'M3 7h18v11H3zM12 15a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',
+  housing: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
+  insurance: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM12 8.500v6M9 11.500h6',
+  flight: 'M10 13L3 10.500l1-1 7.500.5L16 5c1-1 3-1 3 0s0 2-1 3l-4.500 4.500.500 7.500-1 1z',
+  meals: 'M7 3v7M4.500 3v4a2.500 2.500 0 0 0 5 0V3M7 10v11M17 21v-7h-3V8c0-3 1.500-5 3-5z',
+  books: 'M12 6c-2-1.500-5-2-8-1.500V18c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zM12 6v13',
+  visa: 'M6 3h12v18H6zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 17h6',
+  language: 'M4 5h16v11H11l-4 4v-4H4zM8 10.500h8',
+};
+// Living costs first: they are what tells one scholarship from the next.
+const order: Cover[] = ['housing', 'insurance', 'stipend', 'cash', 'flight', 'discount', 'tuition', 'meals', 'language', 'books', 'visa'];
+const sorted = [...covers].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+const shown = sorted.slice(0, sorted.length === max + 1 ? max + 1 : max);
+const rest = sorted.length - shown.length;
+---
+
+<ul class="flex flex-wrap gap-2">
+  <li class="chip chip-gold">{fundingType === 'fully-funded' ? t('card.fullyFunded') : t('card.partial')}</li>
+  {shown.map((c) => (
+    <li class="chip">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-gold-300"><path d={icons[c]} /></svg>
+      {t(`covers.${c}`)}
+    </li>
+  ))}
+  {rest > 0 && <li class="chip tabular" dir="ltr">+{formatNumber(rest, lang)}</li>}
+</ul>

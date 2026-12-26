@@ -1,0 +1,70 @@
+---
+/** The visitor picks a level and a field; the WhatsApp message writes itself. */
+import WhatsAppLink from './WhatsAppLink.astro';
+import { degreeLabelsByLang, fieldCategories, fieldCategoryLabel } from '../lib/scholarship';
+import { whatsappNumber } from '../lib/site';
+import { getLangFromUrl, useTranslations } from '../lib/i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const degrees = [['any', t('quiz.anyDegree')], ...Object.entries(degreeLabelsByLang[lang])];
+---
+
+<section class="max-w-6xl mx-auto px-5 py-16 sm:py-24">
+  <form id="start-chat" class="panel p-6 sm:p-10 grid gap-x-14 gap-y-9 lg:grid-cols-2 lg:items-center"
+    data-number={whatsappNumber} data-lang={lang} data-any={t('chat.any')} data-start={t('chat.start')} data-any-degree={t('chat.anyDegree')} data-in={t('chat.field')}>
+    <div>
+      <h2 class="title">{t('chat.title')}</h2>
+      <p class="lede mt-3">{t('chat.sub')}</p>
+
+      <fieldset class="mt-7">
+        <legend class="field-label">{t('quiz.degree')}</legend>
+        <div class="flex flex-wrap gap-2.5">
+          {degrees.map(([value, label], i) => (
+            <label class="pick"><input type="radio" name="degree" value={value === 'any' ? '' : label} checked={i === 0} class="sr-only" />{label}</label>
+          ))}
+        </div>
+      </fieldset>
+
+      <label class="block mt-6">
+        <span class="field-label">{t('quiz.field')}</span>
+        <select name="field" class="field">
+          <option value="">{t('quiz.anyField')}</option>
+          {fieldCategories.filter((f) => f !== 'جميع التخصصات').map((f) => <option>{fieldCategoryLabel(f, lang)}</option>)}
+        </select>
+      </label>
+    </div>
+
+    <div>
+      <p class="text-sm text-snow-300 mb-3">{t('chat.yourMessage')}</p>
+      <output id="chat-message" class="bubble">{t('chat.any')}</output>
+      <WhatsAppLink id="chat-send" main message={t('chat.any')} label={t('chat.send')} iconSize={26} class="mt-6 w-full !min-h-[4rem] text-lg" />
+    </div>
+  </form>
+</section>
+
+<style>
+  .pick { @apply inline-flex items-center min-h-[2.75rem] px-4 rounded-xl border border-white/20 text-[0.9375rem] cursor-pointer transition-colors hover:border-white/40; }
+  .pick:has(:checked) { @apply bg-gold-300/[0.16] border-gold-300 text-gold-200; }
+  .pick:has(:focus-visible) { outline: 2px solid theme('colors.gold.300'); outline-offset: 3px; }
+  /* The green of a sent WhatsApp message in dark mode */
+  .bubble { display: block; width: fit-content; min-height: 4.75rem; padding: 1rem 1.25rem; border-radius: 1.25rem; border-start-start-radius: 0.3rem; background: #0B4F3C; font-size: 1.0625rem; line-height: 1.9; }
+</style>
+
+<script>
+  const form = document.getElementById('start-chat') as HTMLFormElement;
+  const { number, lang, any, start, anyDegree, in: inField } = form.dataset as Record<string, string>;
+  const write = () => {
+    const pick = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    let text = any;
+    if (pick.degree || pick.field) {
+      const what = lang === 'ar' ? pick.degree || anyDegree : [pick.degree, anyDegree].filter(Boolean).join(' ');
+      text = `${start} ${what}${pick.field ? ` ${inField} ${pick.field}` : ''}.`;
+    }
+    document.getElementById('chat-message')!.textContent = text;
+    (document.getElementById('chat-send') as HTMLAnchorElement).href = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  };
+  form.addEventListener('change', write);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  write();
+</script>

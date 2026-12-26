@@ -5,6 +5,7 @@ country: "فيتنام"
 university: "جامعة تون دوك ثانغ (Ton Duc Thang University - TDTU)"
 awardValue: "من دعم جزئي (50% إلى 75% من الرسوم الدراسية + سكن جامعي مجاني) إلى دعم كامل (100% من الرسوم + سكن مجاني)، حسب المعدل والمستوى اللغوي. البرامج بالفيتنامية تشمل أيضًا إعفاءً كاملاً من رسوم دورة اللغة الفيتنامية"
 fundingType: "partial"
+covers: ["discount", "housing"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 gpaMin: 50

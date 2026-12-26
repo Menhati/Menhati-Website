@@ -23,6 +23,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { defaultLang, type Lang } from './i18n';
 import { localizePath } from './i18n';
+import type { Cover } from './scholarship';
 
 export type Scholarship = CollectionEntry<'scholarships'>;
 
@@ -36,6 +37,7 @@ export interface ResolvedScholarship {
   fieldCategories: string[];
   country: string;
   fundingType: 'fully-funded' | 'partial';
+  covers: Cover[];
   degreeLevel: 'bachelor' | 'master' | 'phd' | 'diploma';
   deadline: Date;
   gpaMin?: number;
@@ -85,6 +87,7 @@ function resolve(base: Scholarship, overlay?: Scholarship): ResolvedScholarship 
     fieldCategories: (o?.fieldCategories ?? b.fieldCategories ?? []) as string[],
     country: (o?.country ?? b.country)!,
     fundingType: (o?.fundingType ?? b.fundingType)!,
+    covers: o?.covers ?? b.covers ?? [],
     degreeLevel: (o?.degreeLevel ?? b.degreeLevel)!,
     deadline: (o?.deadline ?? b.deadline)!,
     gpaMin: o?.gpaMin ?? b.gpaMin,

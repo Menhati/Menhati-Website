@@ -4,6 +4,7 @@ major: "أي تخصص متاح في الجامعات الكورية المشار
 country: "كوريا الجنوبية"
 awardValue: "تغطية كاملة تشمل الرسوم الدراسية، بدل شهري للمعيشة، تذكرة طيران ذهاب وإياب بالدرجة الاقتصادية، تأمين صحي، ومنحة سنة تحضيرية لتعلم اللغة الكورية"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "insurance", "flight", "language"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2025-10-31

@@ -4,6 +4,7 @@ major: "متعدد التخصصات حسب البرنامج والجامعة ا�
 country: "ماليزيا"
 awardValue: "تغطية كاملة للرسوم الدراسية بالإضافة إلى بدل معيشة شهري، تذكرة طيران، وتأمين صحي"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "insurance", "flight"]
 degreeLevel: "master"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-04-03

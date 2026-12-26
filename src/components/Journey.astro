@@ -1,0 +1,142 @@
+---
+/** "How we work": four real steps, each with a small scene of what happens in it. */
+import Flag from './Flag.astro';
+import { formatNumber, getLangFromUrl, useTranslations } from '../lib/i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const steps = ([1, 2, 3, 4] as const).map((n) => ({
+  title: t(`home.step${n}Title`),
+  body: t(`home.step${n}Body`),
+}));
+const papers = [t('journey.passport'), t('journey.transcript'), t('journey.letter'), t('journey.cv')];
+const picks = ['هنغاريا', 'كوريا الجنوبية', 'ماليزيا'];
+const stages = [t('journey.sent'), t('journey.review'), t('journey.decision')];
+---
+
+<section id="how-it-works" class="scroll-mt-20 pattern-side border-y border-white/10 bg-[#0D1D38]/70">
+  <div class="max-w-6xl mx-auto px-5 py-16 sm:py-24">
+    <h2 class="title">{t('home.howTitle')}</h2>
+    <p class="lede mt-2">{t('home.howSub')}</p>
+
+    <div class="mt-10 grid gap-8 lg:gap-14 lg:grid-cols-2 lg:items-stretch">
+      <ol id="journey-steps" class="flex flex-col order-2 lg:order-1">
+        {steps.map((s, i) => (
+          <li class="step" class:list={[i === 0 && 'on']}>
+            <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`journey-${i}`}>
+              <span class="num tabular">{formatNumber(i + 1, lang)}</span>
+              <span class="font-semibold text-lg">{s.title}</span>
+            </button>
+            <div class="body" id={`journey-${i}`}><p class="lede">{s.body}</p></div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="stage order-1 lg:order-2" aria-hidden="true">
+        <div class="scene on chat">
+          <p class="bubble me">{t('journey.chatMe')}</p>
+          <p class="bubble">{t('journey.chatUs')}</p>
+        </div>
+        <div class="scene picks">
+          {picks.map((c, i) => (
+            <div class:list={['slip', i === 1 && 'chosen']}>
+              <Flag country={c} width={42} />
+              <span class="lines"><i></i><i></i></span>
+              {i === 1 && <svg viewBox="0 0 24 24" class="tick"><path d="m6 12.500 4 4 8-9" /></svg>}
+            </div>
+          ))}
+        </div>
+        <div class="scene papers">
+          {papers.map((p, i) => <div class="paper" style={`--n:${i}`}><b>{p}</b><i></i><i></i><i></i></div>)}
+        </div>
+        <div class="scene track">
+          {stages.map((s, i) => <p class:list={['stop', i === 0 && 'done', i === 1 && 'now']}>{s}</p>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .step { border-top: 1px solid rgb(255 255 255 / 0.12); }
+  .step:last-child { border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+  .step button { display: flex; align-items: center; gap: 1rem; width: 100%; padding: 1.1rem 0; text-align: start; }
+  .num {
+    flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    font-weight: 700; line-height: 1; color: theme('colors.snow.200');
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.3); transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+  }
+  .step.on .num { background: theme('colors.gold.300'); color: theme('colors.navy.900'); box-shadow: none; }
+  .step button:hover .num { box-shadow: inset 0 0 0 2px theme('colors.gold.500'); }
+  .body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.35s ease, visibility 0.35s; }
+  .body p { overflow: hidden; padding-inline-start: 3.5rem; }
+  .step.on .body { grid-template-rows: 1fr; visibility: visible; }
+  .step.on .body p { padding-bottom: 1.25rem; }
+
+  .stage { position: relative; min-height: 19rem; border-radius: 28px; overflow: hidden; background: linear-gradient(180deg, theme('colors.night.700'), theme('colors.night.900')); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
+  .scene { position: absolute; inset: 0; padding: 1.75rem; display: flex; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
+  .scene.on { opacity: 1; visibility: visible; }
+
+  .chat { flex-direction: column; gap: 0.9rem; }
+  .bubble { max-width: 80%; padding: 0.8rem 1.1rem; border-radius: 1.1rem; font-weight: 600; line-height: 1.8; background: #22375c; color: #fff; align-self: flex-end; border-end-end-radius: 0.25rem; }
+  .bubble.me { align-self: flex-start; background: #0B4F3C; color: #fff; border-end-end-radius: 1.1rem; border-end-start-radius: 0.25rem; }
+
+  .picks { flex-direction: column; align-items: center; gap: 0.8rem; }
+  .slip { position: relative; display: flex; align-items: center; gap: 1rem; width: min(100%, 19rem); padding: 0.95rem 1.1rem; border-radius: 1rem; background: #22375c; }
+  .lines { flex: 1; display: grid; gap: 0.5rem; }
+  .lines i, .paper i { display: block; height: 7px; border-radius: 4px; background: theme('colors.navy.500'); }
+  .lines i:last-child { width: 60%; }
+  .chosen { background: #fff; width: min(100%, 22rem); padding-block: 1.3rem; }
+  .chosen .lines i { background: theme('colors.navy.100'); }
+  .tick { width: 2.1rem; padding: 0.3rem; border-radius: 50%; background: theme('colors.gold.500'); fill: none; stroke: theme('colors.navy.900'); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Later pages lie towards the end of the line, so every title stays readable. */
+  .papers { align-items: center; --step: -3.9rem; --turn: -4deg; }
+  :global([dir='ltr']) .papers { --step: 3.9rem; --turn: 4deg; }
+  .paper {
+    position: absolute; width: 9.5rem; height: 12.5rem; padding: 1rem; border-radius: 0.4rem; background: #fff; color: theme('colors.navy.900');
+    font-size: 0.875rem; line-height: 1.5; box-shadow: 0 8px 20px rgb(6 17 31 / 0.35);
+    transform: translateX(calc((var(--n) - 1.5) * var(--step))) rotate(calc((var(--n) - 1.5) * var(--turn)));
+  }
+  .paper i { margin-top: 0.7rem; background: theme('colors.navy.100'); }
+  .paper i:last-child { width: 55%; }
+  .paper b { display: block; width: min-content; min-height: 2.6rem; }
+
+  @media (max-width: 480px) {
+    .paper { width: 7.75rem; height: 11rem; padding: 0.8rem; }
+    .papers { --step: -3.5rem; }
+    :global([dir='ltr']) .papers { --step: 3.5rem; }
+  }
+
+  .track { flex-direction: column; padding-inline: 2.5rem; }
+  .stop { position: relative; padding: 0 2.6rem 2.2rem 0; padding-inline: 2.6rem 0; color: theme('colors.navy.200'); font-weight: 600; font-size: 1.0625rem; line-height: 1.5rem; }
+  .stop:last-child { padding-bottom: 0; }
+  .stop::before { content: ''; position: absolute; inset-inline-start: 0; top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; box-shadow: inset 0 0 0 2px theme('colors.navy.400'); }
+  .stop:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: calc(0.75rem - 1px); top: 1.75rem; bottom: 0.25rem; width: 2px; background: theme('colors.navy.500'); }
+  .stop.done, .stop.now { color: #fff; }
+  .stop.done::before { background: theme('colors.gold.500'); box-shadow: none; }
+  .stop.now::before { box-shadow: inset 0 0 0 5px theme('colors.gold.300'); }
+
+  /* Each scene arrives in the direction its story moves. */
+  @media (prefers-reduced-motion: no-preference) {
+    .scene.on .bubble, .scene.on .slip, .scene.on .stop { animation: rise 0.45s ease both; }
+    .scene.on > :nth-child(2) { animation-delay: 0.18s; }
+    .scene.on > :nth-child(3) { animation-delay: 0.36s; }
+    .scene.on .paper { animation: deal 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both; animation-delay: calc(var(--n) * 90ms); }
+    @keyframes rise { from { opacity: 0; translate: 0 14px; } }
+    @keyframes deal { from { opacity: 0; transform: translateY(5rem) rotate(0deg); } }
+  }
+</style>
+
+<script>
+  const steps = [...document.querySelectorAll<HTMLElement>('#journey-steps .step')];
+  const scenes = [...document.querySelectorAll<HTMLElement>('.stage .scene')];
+  const show = (n: number) => {
+    steps.forEach((s, i) => {
+      s.classList.toggle('on', i === n);
+      s.querySelector('button')!.setAttribute('aria-expanded', String(i === n));
+    });
+    scenes.forEach((s, i) => s.classList.toggle('on', i === n));
+  };
+  steps.forEach((s, i) => s.querySelector('button')!.addEventListener('click', () => show(i)));
+</script>

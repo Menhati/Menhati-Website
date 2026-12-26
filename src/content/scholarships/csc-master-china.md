@@ -4,6 +4,7 @@ major: "جميع التخصصات"
 country: "الصين"
 awardValue: "تغطية كاملة تشمل الإعفاء من الرسوم الدراسية والسكن الجامعي (أو بدل سكن) والتأمين الصحي الشامل وبدل معيشة شهري"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "housing", "insurance"]
 degreeLevel: "master"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-02-08

@@ -7,6 +7,7 @@ gpaMin: 2.5
 gpaScale: "4.0"
 awardValue: "منح متدرجة من 25% إلى 100% من الرسوم الدراسية حسب الفئة (Vietnam Scholarship، Hanoi Scholarship، International Students Scholarship)، بالإضافة إلى منحة قبول تعفي من رسوم الفصل الأول لكل من يستوفي شروط القبول الأساسية"
 fundingType: "partial"
+covers: ["discount"]
 degreeLevel: "bachelor"
 fieldCategories: ["إدارة أعمال واقتصاد", "هندسة وتقنية المعلومات", "علوم إنسانية واجتماعية"]
 deadline: 2026-06-30

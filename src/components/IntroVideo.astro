@@ -1,0 +1,39 @@
+---
+/**
+ * Introduction video on the homepage. Shows nothing until a YouTube id is set
+ * in src/lib/site.ts. YouTube loads only after a click, so it costs visitors on
+ * slow connections nothing.
+ */
+import { introVideo } from '../lib/site';
+import { getLangFromUrl, useTranslations } from '../lib/i18n';
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+{introVideo && (
+  <section>
+    <div class="max-w-5xl mx-auto px-5 py-16 sm:py-24">
+      <h2 class="title">{t('home.videoTitle')}</h2>
+      <button type="button" id="intro-video" data-id={introVideo} aria-label={t('home.videoPlay')}
+        class="group relative mt-8 block w-full aspect-video rounded-[28px] overflow-hidden bg-night-800">
+        <img src={`https://i.ytimg.com/vi/${introVideo}/maxresdefault.jpg`} alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+        <span class="absolute inset-0 m-auto grid place-items-center w-20 h-20 rounded-full bg-gold-300 text-navy-900 transition-transform group-hover:scale-110">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z" /></svg>
+        </span>
+      </button>
+    </div>
+  </section>
+)}
+
+<script>
+  const cover = document.getElementById('intro-video');
+  cover?.addEventListener('click', () => {
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${cover.dataset.id}?autoplay=1&rel=0`;
+    player.title = cover.getAttribute('aria-label')!;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture';
+    player.allowFullscreen = true;
+    player.className = 'mt-8 w-full aspect-video rounded-[28px]';
+    cover.replaceWith(player);
+  });
+</script>

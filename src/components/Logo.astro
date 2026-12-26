@@ -1,11 +1,10 @@
 ---
 /**
- * The official Menhati wordmark (gold, transparent background — designed to sit
- * on the navy navbar/footer). Source of truth is the brand asset in
- * Menhati-material/logoo.png; `public/images/logo.png` is a trimmed, resized
- * copy of it. The wordmark already contains the name, so no text is rendered
- * alongside it.
+ * The Menhati wordmark in flat gold, for dark backgrounds. It already contains
+ * the name, so no text is rendered beside it. Paths live in src/lib/logo.ts.
  */
+import { LOGO_VIEWBOX, wordmark, dots, pageLeft, pageRight, flame, drop } from '../lib/logo';
+
 interface Props {
   /** Rendered height in px. */
   height?: number;
@@ -15,13 +14,18 @@ interface Props {
 const { height = 40, class: className = '' } = Astro.props;
 ---
 
-<img
-  src="/images/logo.png"
-  alt="منحتي"
-  width={Math.round((height * 175) / 120)}
+<svg
+  viewBox={LOGO_VIEWBOX}
   height={height}
-  style={`height:${height}px`}
-  class={`w-auto shrink-0 ${className}`}
-  loading="eager"
-  decoding="async"
-/>
+  width={Math.round((height * 1448) / 986)}
+  class={`shrink-0 fill-gold-300 ${className}`}
+  role="img"
+  aria-label="منحتي"
+>
+  <path fill-rule="evenodd" d={wordmark}></path>
+  {dots.map(([x, y]) => <circle cx={x} cy={y} r="46" />)}
+  <path d={pageLeft}></path>
+  <path d={pageRight}></path>
+  <path d={flame}></path>
+  <path d={drop}></path>
+</svg>

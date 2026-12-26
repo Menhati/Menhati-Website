@@ -4,6 +4,7 @@ major: "جميع التخصصات المتاحة ضمن الجامعات اله�
 country: "الهند"
 awardValue: "تغطية كاملة تشمل الرسوم الدراسية وبدل معيشة شهري، ضمن أكثر من 130 جامعة ومعهد هندي مشارك"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-04-15

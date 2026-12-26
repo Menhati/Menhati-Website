@@ -5,6 +5,7 @@ country: "هنغاريا"
 university: "جامعة ديبريسين (University of Debrecen)"
 awardValue: "تغطية كاملة للرسوم الدراسية + السكن الجامعي + تأمين صحي (البدل الشهري وتفاصيل السكن تُنسّق مباشرة مع الجامعة المضيفة)"
 fundingType: "fully-funded"
+covers: ["tuition", "housing", "insurance"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-01-15

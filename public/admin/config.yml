@@ -101,6 +101,25 @@ collections:
           - { label: "ممولة بالكامل", value: "fully-funded" }
           - { label: "تمويل جزئي", value: "partial" }
 
+      - label: "اختصارات البطاقة"
+        name: "covers"
+        widget: "select"
+        multiple: true
+        required: false
+        hint: "كلمات قصيرة تظهر على البطاقة. اختر فقط ما تغطيه الجهة لكل الفائزين بدون شرط. إذا كان الإعفاء من الرسوم جزئياً اختر «خصم على الرسوم»."
+        options:
+          - { label: "رسوم الدراسة", value: "tuition" }
+          - { label: "خصم على الرسوم", value: "discount" }
+          - { label: "بدل شهري", value: "stipend" }
+          - { label: "مبلغ نقدي", value: "cash" }
+          - { label: "سكن", value: "housing" }
+          - { label: "تأمين طبي", value: "insurance" }
+          - { label: "تذكرة طيران", value: "flight" }
+          - { label: "وجبات", value: "meals" }
+          - { label: "كتب", value: "books" }
+          - { label: "تأشيرة", value: "visa" }
+          - { label: "دورة لغة", value: "language" }
+
       - label: "قيمة المنحة / ما الذي تغطيه *"
         name: "awardValue"
         widget: "text"

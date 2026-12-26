@@ -5,6 +5,7 @@ country: "أيرلندا"
 university: "جامعة ليمريك (University of Limerick)"
 awardValue: "إعفاء كامل من رسوم الدراسة والتسجيل (باستثناء رسوم التقديم البالغة 50 يورو وغير قابلة للاسترداد)"
 fundingType: "fully-funded"
+covers: ["tuition"]
 degreeLevel: "master"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-03-12

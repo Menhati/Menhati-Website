@@ -5,6 +5,7 @@ country: "إندونيسيا"
 university: "جامعة محمدية سوراكارتا (Universitas Muhammadiyah Surakarta - UMS)"
 awardValue: "تمويل كامل يشمل الرسوم الدراسية لثمانية فصول دراسية، وبدل معيشة شهري قدره 1,750,000 روبية إندونيسية، وبدل كتب شهري قدره 50,000 روبية، وتأمين صحي، ورسوم التأشيرة والإقامة، وتذكرة طيران ذهاب وإياب، وفصل دراسي مجاني لتعلم اللغة الإندونيسية"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "insurance", "flight", "books", "visa", "language"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 gpaMin: 75

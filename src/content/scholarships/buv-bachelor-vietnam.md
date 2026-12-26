@@ -5,6 +5,7 @@ country: "فيتنام"
 university: "الجامعة البريطانية في فيتنام (British University Vietnam - BUV)"
 awardValue: "منحة Global Pathfinder's: من 25% إلى 100% من الرسوم الدراسية لمدة 6 فصول دراسية، حسب فئة الجنسية والمعدل (Platinum/Gold/Silver/Bronze)"
 fundingType: "partial"
+covers: ["discount"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 gpaMin: 70

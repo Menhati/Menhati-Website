@@ -1,4 +1,5 @@
 ---
+import WhatsAppLink from './WhatsAppLink.astro';
 import { whatsappNumber } from '../lib/site';
 import { getLangFromUrl, useTranslations } from '../lib/i18n';
 
@@ -7,8 +8,6 @@ interface Props {
   context?: string;
   title?: string;
   subtitle?: string;
-  /** Rendered on a dark background (e.g. inside the navy CTA band) */
-  tone?: 'light' | 'dark';
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -18,17 +17,11 @@ const {
   context = t('lead.context'),
   title = t('lead.title'),
   subtitle = t('lead.subtitle'),
-  tone = 'light',
 } = Astro.props;
-
-const dark = tone === 'dark';
 ---
 
 <div
-  class:list={[
-    'rounded-2xl border p-6 sm:p-8',
-    dark ? 'bg-white/[0.06] border-white/10' : 'bg-white border-navy-100 shadow-sm',
-  ]}
+  class="panel p-6 sm:p-9"
   data-lead-root
   data-wa={whatsappNumber}
   data-err-name={t('lead.errName')}
@@ -41,10 +34,10 @@ const dark = tone === 'dark';
 >
   <!-- Form -->
   <div data-lead-form-wrap>
-    <h3 class:list={['font-display font-bold text-lg sm:text-xl', dark ? 'text-white' : 'text-navy-900']}>
+    <h2 class="font-bold text-xl sm:text-2xl">
       {title}
-    </h3>
-    <p class:list={['mt-2 text-[0.8125rem] sm:text-sm leading-[1.95]', dark ? 'text-navy-100' : 'text-navy-500']}>
+    </h2>
+    <p class="lede mt-2 measure">
       {subtitle}
     </p>
 
@@ -54,50 +47,50 @@ const dark = tone === 'dark';
       <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
       <label class="block">
-        <span class:list={['block text-xs font-body mb-1.5', dark ? 'text-navy-100' : 'text-navy-600']}>
+        <span class="field-label">
           {t('lead.name')} <span class="text-closing">*</span>
         </span>
         <input
           type="text" name="name" required autocomplete="name"
-          class:list={['lead-input', dark && 'lead-input-dark']}
+          class="field"
           placeholder={t('lead.namePlaceholder')}
         />
       </label>
 
       <label class="block">
-        <span class:list={['block text-xs font-body mb-1.5', dark ? 'text-navy-100' : 'text-navy-600']}>
+        <span class="field-label">
           {t('lead.phone')} <span class="text-closing">*</span>
         </span>
         <input
           type="tel" name="phone" required inputmode="tel" autocomplete="tel"
-          class:list={['lead-input', dark && 'lead-input-dark']}
+          class="field"
           placeholder="+9665xxxxxxxx"
           dir="ltr"
         />
       </label>
 
       <label class="block sm:col-span-2">
-        <span class:list={['block text-xs font-body mb-1.5', dark ? 'text-navy-100' : 'text-navy-600']}>
-          {t('lead.message')} <span class:list={[dark ? 'text-navy-300' : 'text-navy-400']}>{t('lead.optional')}</span>
+        <span class="field-label">
+          {t('lead.message')} <span>{t('lead.optional')}</span>
         </span>
         <textarea
           name="message" rows="3"
-          class:list={['lead-input resize-y', dark && 'lead-input-dark']}
+          class="field resize-y"
           placeholder={t('lead.messagePlaceholder')}
         ></textarea>
       </label>
 
-      <p data-lead-error class="sm:col-span-2 text-[0.8125rem] font-body text-closing" hidden></p>
+      <p data-lead-error class="sm:col-span-2 text-[0.9375rem] text-closing" hidden></p>
 
       <div class="sm:col-span-2 flex flex-col sm:flex-row gap-3 sm:items-center">
         <button
           type="submit"
           data-lead-submit
-          class="bg-gold-500 hover:bg-gold-300 disabled:opacity-60 disabled:cursor-not-allowed text-navy-900 font-body font-bold text-sm px-7 py-3.5 rounded-xl transition-colors"
+          class="btn btn-gold disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {t('lead.submit')}
         </button>
-        <span class:list={['text-[0.75rem] font-body leading-[1.8]', dark ? 'text-navy-200' : 'text-navy-400']}>
+        <span class="text-sm text-snow-300">
           {t('lead.privacy')}
         </span>
       </div>
@@ -111,39 +104,15 @@ const dark = tone === 'dark';
         <path d="m5 13 4 4L19 7" />
       </svg>
     </span>
-    <h3 class:list={['font-display font-bold text-lg mt-4', dark ? 'text-white' : 'text-navy-900']}>
+    <h3 class="font-bold text-xl mt-4">
       {t('lead.successTitle')}
     </h3>
-    <p class:list={['mt-2 text-sm leading-[1.95] max-w-md mx-auto', dark ? 'text-navy-100' : 'text-navy-500']}>
+    <p class="lede mt-2 max-w-md mx-auto">
       {t('lead.successBody')}
     </p>
-    <a
-      data-lead-wa
-      href={`https://wa.me/${whatsappNumber}`}
-      target="_blank"
-      rel="noopener"
-      class="mt-5 inline-flex items-center gap-2 bg-live hover:brightness-110 text-white font-body font-bold text-sm px-6 py-3.5 rounded-xl transition-all"
-    >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.1c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08.99-2.37.26-.28.57-.35.76-.35h.55c.18 0 .41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.16-.29.36-.42.48-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.19-.28.37-.23.62-.14.26.09 1.63.77 1.9.91.28.14.46.21.53.33.07.12.07.68-.17 1.35Z"/>
-      </svg>
-      {t('lead.successCta')}
-    </a>
+    <div data-lead-wa class="mt-5"><WhatsAppLink label={t('lead.successCta')} /></div>
   </div>
 </div>
-
-<style>
-  .lead-input {
-    @apply w-full rounded-xl border border-navy-100 bg-white px-3.5 py-3 text-sm font-body text-navy-900
-           placeholder:text-navy-300 focus:border-gold-500 focus:outline-none transition-colors;
-  }
-  .lead-input-dark {
-    @apply bg-white/10 border-white/15 text-white placeholder:text-navy-300;
-  }
-  .lead-input[aria-invalid='true'] {
-    @apply border-closing;
-  }
-</style>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-lead-root]').forEach((root) => {
@@ -153,7 +122,7 @@ const dark = tone === 'dark';
     const success = root.querySelector<HTMLElement>('[data-lead-success]');
     const errorEl = root.querySelector<HTMLElement>('[data-lead-error]');
     const submitBtn = root.querySelector<HTMLButtonElement>('[data-lead-submit]');
-    const waLink = root.querySelector<HTMLAnchorElement>('[data-lead-wa]');
+    const waLink = root.querySelector<HTMLAnchorElement>('[data-lead-wa] a');
     if (!form || !formWrap || !success || !errorEl || !submitBtn || !waLink) return;
 
     // Copy is passed in from the server so this script stays language-agnostic.

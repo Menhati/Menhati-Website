@@ -1,37 +1,41 @@
 import type { Lang } from './i18n';
 
-export const flags: Record<string, string> = {
-  ألمانيا: '🇩🇪',
-  'المملكة المتحدة': '🇬🇧',
-  ماليزيا: '🇲🇾',
-  تركيا: '🇹🇷',
-  فرنسا: '🇫🇷',
-  اليابان: '🇯🇵',
-  سويسرا: '🇨🇭',
-  'الولايات المتحدة': '🇺🇸',
-  كندا: '🇨🇦',
-  روسيا: '🇷🇺',
-  رومانيا: '🇷🇴',
-  هولندا: '🇳🇱',
-  هنغاريا: '🇭🇺',
-  أيرلندا: '🇮🇪',
-  إيطاليا: '🇮🇹',
-  إندونيسيا: '🇮🇩',
-  قطر: '🇶🇦',
-  أستراليا: '🇦🇺',
-  بروناي: '🇧🇳',
-  فيتنام: '🇻🇳',
-  'كوريا الجنوبية': '🇰🇷',
-  كازاخستان: '🇰🇿',
-  الهند: '🇮🇳',
-  العراق: '🇮🇶',
-  الصين: '🇨🇳',
-  'المملكة العربية السعودية': '🇸🇦',
-  السعودية: '🇸🇦',
-  الكويت: '🇰🇼',
-  نيوزيلندا: '🇳🇿',
-  الإمارات: '🇦🇪',
-  'الإمارات العربية المتحدة': '🇦🇪',
+/**
+ * Two-letter codes for the images in public/flags. Images, not emoji, because
+ * Windows shows flag emoji as plain letters. A new country needs its SVG there.
+ */
+export const flagCodes: Record<string, string> = {
+  ألمانيا: 'de',
+  'المملكة المتحدة': 'gb',
+  ماليزيا: 'my',
+  تركيا: 'tr',
+  فرنسا: 'fr',
+  اليابان: 'jp',
+  سويسرا: 'ch',
+  'الولايات المتحدة': 'us',
+  كندا: 'ca',
+  روسيا: 'ru',
+  رومانيا: 'ro',
+  هولندا: 'nl',
+  هنغاريا: 'hu',
+  أيرلندا: 'ie',
+  إيطاليا: 'it',
+  إندونيسيا: 'id',
+  قطر: 'qa',
+  أستراليا: 'au',
+  بروناي: 'bn',
+  فيتنام: 'vn',
+  'كوريا الجنوبية': 'kr',
+  كازاخستان: 'kz',
+  الهند: 'in',
+  العراق: 'iq',
+  الصين: 'cn',
+  'المملكة العربية السعودية': 'sa',
+  السعودية: 'sa',
+  الكويت: 'kw',
+  نيوزيلندا: 'nz',
+  الإمارات: 'ae',
+  'الإمارات العربية المتحدة': 'ae',
 };
 
 /**
@@ -77,8 +81,9 @@ export const countryNamesEn: Record<string, string> = {
   'دول متعددة (وفق معايير البنك الإسلامي للتنمية)': 'Multiple countries (per IsDB criteria)',
 };
 
-export function flagFor(country: string): string {
-  return flags[country] ?? '🌍';
+/** Undefined for entries that aren't one country, such as a bank's program. */
+export function flagCode(country: string): string | undefined {
+  return flagCodes[country];
 }
 
 /** Display name for a country in the given language. */

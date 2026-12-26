@@ -4,6 +4,7 @@ major: "جميع التخصصات المتاحة ضمن الجامعات الك�
 country: "كازاخستان"
 awardValue: "منحة حكومية تغطي الرسوم الدراسية وبدل المعيشة، بواقع 490 مقعداً للبكالوريوس و50 مقعداً للماجستير و10 مقاعد للدكتوراه"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 deadline: 2026-05-31

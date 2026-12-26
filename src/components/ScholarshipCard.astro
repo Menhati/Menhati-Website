@@ -1,18 +1,19 @@
 ---
 import CardCover from './CardCover.astro';
-import { statusOf, degreeLabel, formatDeadline, countdownLabel } from '../lib/scholarship';
+import CountdownSeal from './CountdownSeal.astro';
+import Flag from './Flag.astro';
+import CoverChips from './CoverChips.astro';
+import { degreeLabel, formatDeadline, isOpen, type Cover } from '../lib/scholarship';
+import { countryName } from '../lib/flags';
 import { getLangFromUrl, useTranslations } from '../lib/i18n';
 
 interface Props {
   /** URL path for this scholarship (already localized by the caller). */
   href: string;
   title: string;
-  major: string;
   country: string;
   university?: string;
-  gpaMin?: number;
-  gpaScale?: '4.0' | '5.0' | '100';
-  awardValue: string;
+  covers: Cover[];
   fundingType: 'fully-funded' | 'partial';
   degreeLevel: 'bachelor' | 'master' | 'phd' | 'diploma';
   deadline: Date;
@@ -21,102 +22,47 @@ interface Props {
   eager?: boolean;
 }
 
-const {
-  href, title, major, country, university,
-  gpaMin, gpaScale, awardValue, fundingType, degreeLevel,
-  deadline, image, imageCredit, eager,
-} = Astro.props;
-
+const { href, title, country, university, covers, fundingType, degreeLevel, deadline, image, imageCredit, eager } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-
-const status = statusOf(deadline);
-const countdown = countdownLabel(deadline, lang);
-
-// The countdown sits on the cover as a solid pill — high contrast against any
-// photo, and colour-coded so urgency reads at a glance.
-const countdownStyles: Record<typeof status, string> = {
-  open: 'bg-white text-navy-900',
-  closing: 'bg-closing text-white',
-  closed: 'bg-navy-800/90 text-navy-100',
-};
 ---
 
 <article class="group h-full">
-  <a
-    href={href}
-    class="flex h-full flex-col bg-white border border-navy-100 rounded-xl overflow-hidden transition-all duration-300 hover:border-gold-500/70 hover:shadow-[0_14px_36px_-14px_rgba(10,27,48,0.32)] hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500"
-  >
-    <div class="relative">
-      <CardCover
-        image={image}
-        imageCredit={imageCredit}
-        country={country}
-        alt={university ?? title}
-        eager={eager}
-      />
-      <span
-        class={`absolute top-2.5 inset-inline-end-2.5 text-[0.8125rem] font-body font-bold px-3 py-1.5 rounded-lg shadow-sm tabular ${countdownStyles[status]}`}
-      >
-        {countdown}
-      </span>
-    </div>
+  <a href={href} class="card-night flex h-full flex-col overflow-hidden rounded-[28px]">
+    <CardCover image={image} imageCredit={imageCredit} country={country} alt={university ?? title} eager={eager} fade />
 
-    <div class="flex flex-1 flex-col p-5">
-      <div class="flex flex-wrap items-center gap-2 mb-3">
-        <span
-          class:list={[
-            'text-xs font-body font-bold px-2.5 py-1 rounded-md',
-            fundingType === 'fully-funded' ? 'bg-live/12 text-live' : 'bg-gold-100 text-gold-700',
-          ]}
-        >
-          {fundingType === 'fully-funded' ? t('card.fullyFunded') : t('card.partial')}
+    <div class="relative flex flex-1 flex-col px-5 pb-5 sm:px-6 sm:pb-6">
+      <span class="absolute -top-14 end-4"><CountdownSeal deadline={deadline} /></span>
+
+      <p class="flex items-center gap-3 min-h-[3.5rem] pt-3 pe-[6.5rem] text-[0.9375rem] leading-snug">
+        <Flag country={country} width={45} />
+        <span>
+          <span class="block font-semibold line-clamp-1">{countryName(country, lang)}</span>
+          <span class="block text-sm text-snow-300">{degreeLabel(degreeLevel, lang)}</span>
         </span>
-        <span class="text-xs font-body font-semibold px-2.5 py-1 rounded-md bg-navy-50 text-navy-600">
-          {degreeLabel(degreeLevel, lang)}
-        </span>
-      </div>
-
-      <!-- min-heights reserve two lines each so titles/summaries of different
-           lengths still line up across a row instead of leaving a dead gap -->
-      <h3 class="font-display font-bold text-navy-900 text-[1.1875rem] leading-[1.6] line-clamp-2 min-h-[3.8rem] group-hover:text-gold-700 transition-colors">
-        {title}
-      </h3>
-
-      <p class="mt-2 text-[0.9375rem] leading-[1.9] text-navy-600 line-clamp-2 min-h-[3.5rem] font-body">
-        {awardValue}
       </p>
 
-      <!-- Meta pinned to the bottom so cards in a row stay aligned -->
-      <dl class="mt-auto pt-5 space-y-2 text-[0.9375rem] font-body">
-        <div class="flex items-start gap-2.5">
-          <dt class="text-navy-400 shrink-0">{t('card.major')}</dt>
-          <dd class="text-navy-800 font-medium line-clamp-1">{major}</dd>
-        </div>
-        {gpaMin && (
-          <div class="flex items-center gap-2.5">
-            <dt class="text-navy-400 shrink-0">{t('card.minGpa')}</dt>
-            <dd class="text-navy-800 font-medium tabular">{gpaMin} {t('card.outOf')} {gpaScale}</dd>
-          </div>
-        )}
-      </dl>
+      <h3 dir="auto" class="mt-3 text-[1.125rem] font-semibold leading-[1.7] line-clamp-2 min-h-[3.8rem] group-hover:text-gold-200 transition-colors ltr:text-left rtl:text-right">{title}</h3>
 
-      <div class="mt-4 pt-4 border-t border-navy-50 flex items-center justify-between gap-2">
-        <span class="inline-flex items-center gap-1.5 text-[0.875rem] text-navy-500 font-body tabular">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="shrink-0 text-navy-300">
-            <rect x="3" y="5" width="18" height="16" rx="2" /><path stroke-linecap="round" d="M8 3v4M16 3v4M3 10h18" />
-          </svg>
-          {formatDeadline(deadline, lang)}
-        </span>
-        <span class="text-[0.875rem] font-body font-bold text-gold-700 inline-flex items-center gap-1 shrink-0">
-          {t('card.details')}
-          <!-- Arrow points in the reading-forward direction: left in RTL,
-               flipped to right in LTR. -->
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="shrink-0 transition-transform ltr:rotate-180 group-hover:scale-110">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 18l-6-6 6-6" />
-          </svg>
-        </span>
-      </div>
+      <div class="mt-3 mb-5"><CoverChips fundingType={fundingType} covers={covers} max={4} /></div>
+
+      <p class="mt-auto pt-4 border-t border-white/10 flex items-center justify-between gap-3 text-sm text-snow-300">
+        <span class="tabular">{isOpen(deadline) ? t('card.until') : t('card.closedOn')} {formatDeadline(deadline, lang)}</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+          class="shrink-0 text-gold-300 ltr:rotate-180 transition-transform rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+      </p>
     </div>
   </a>
 </article>
+
+<style>
+  .card-night {
+    background: linear-gradient(180deg, theme('colors.night.700'), theme('colors.night.900'));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 40px 80px -30px #000;
+    transition: box-shadow 0.3s, translate 0.3s;
+  }
+  .card-night::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); transition: box-shadow 0.3s; }
+  .card-night { position: relative; }
+  .card-night:hover { translate: 0 -6px; }
+  .card-night:hover::after { box-shadow: inset 0 0 0 1.5px theme('colors.gold.300'); }
+</style>

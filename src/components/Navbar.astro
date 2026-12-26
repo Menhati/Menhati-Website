@@ -1,86 +1,59 @@
 ---
 import Logo from './Logo.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import { whatsappLink } from '../lib/site';
-import { getLangFromUrl, useTranslations, localizePath } from '../lib/i18n';
+import WhatsAppLink from './WhatsAppLink.astro';
+import { canonicalPath, getLangFromUrl, useTranslations, localizePath } from '../lib/i18n';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-
-const waHref = whatsappLink(t('wa.general'));
+const here = canonicalPath(Astro.url.pathname).replace(/(.)\/$/, '$1');
 
 const links = [
-  { href: localizePath('/', lang), label: t('nav.home') },
-  { href: localizePath('/scholarships', lang), label: t('nav.scholarships') },
-  { href: localizePath('/quiz', lang), label: t('nav.quiz') },
-  { href: localizePath('/#how-it-works', lang), label: t('nav.how') },
-];
+  { to: '/', label: t('nav.home') },
+  { to: '/scholarships', label: t('nav.scholarships') },
+  { to: '/quiz', label: t('nav.quiz') },
+  { to: '/#how-it-works', label: t('nav.how') },
+].map((l) => ({ ...l, href: localizePath(l.to, lang), current: l.to === here ? ('page' as const) : undefined }));
 ---
 
-<header class="bg-navy-900 text-white sticky top-0 z-40">
-  <nav class="max-w-6xl mx-auto flex items-center justify-between gap-4 px-5 py-4">
-    <a href={localizePath('/', lang)} class="flex items-center gap-2 shrink-0">
-      <Logo height={42} />
+<header class="sticky top-0 z-40 bg-night-950/85 backdrop-blur-md border-b border-white/10">
+  <nav class="max-w-6xl mx-auto flex items-center gap-3 px-5 py-3">
+    <a href={localizePath('/', lang)} class="shrink-0 me-auto lg:me-8">
+      <Logo height={44} />
     </a>
 
-    <ul class="hidden md:flex items-center gap-7 font-body text-sm">
-      {links.map((link) => (
-        <li>
-          <a href={link.href} class="text-navy-100 hover:text-gold-300 transition-colors">
-            {link.label}
-          </a>
-        </li>
+    <ul class="hidden lg:flex items-center gap-7 me-auto text-[0.9375rem]">
+      {links.map((l) => (
+        <li><a href={l.href} aria-current={l.current} class="py-2 text-snow-200 hover:text-gold-300 aria-[current=page]:text-gold-300 transition-colors">{l.label}</a></li>
       ))}
     </ul>
 
-    <div class="hidden md:flex items-center gap-5 shrink-0">
-      <LanguageSwitcher />
-      <a
-        href={waHref}
-        target="_blank"
-        rel="noopener"
-        class="bg-gold-500 text-navy-900 font-body font-semibold text-sm px-4 py-2 rounded hover:bg-gold-300 transition-colors"
-      >
-        {t('nav.whatsapp')}
-      </a>
-    </div>
+    <div class="hidden lg:block me-3"><LanguageSwitcher /></div>
 
-    <button
-      id="menu-toggle"
-      class="md:hidden text-white"
-      aria-label={t('nav.openMenu')}
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" />
-      </svg>
+    <WhatsAppLink label={t('nav.whatsapp')} iconSize={20} class="!min-h-[2.75rem] !px-4 !rounded-xl text-[0.9375rem]">
+      <span class="sm:hidden">{t('nav.whatsappShort')}</span><span class="max-sm:hidden">{t('nav.whatsapp')}</span>
+    </WhatsAppLink>
+
+    <button id="menu-toggle" type="button" class="lg:hidden grid place-items-center w-11 h-11 -me-2" aria-label={t('nav.openMenu')} aria-expanded="false" aria-controls="mobile-menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
     </button>
   </nav>
 
-  <ul id="mobile-menu" class="md:hidden hidden flex-col gap-1 px-5 pb-4 font-body text-sm">
-    {links.map((link) => (
-      <li>
-        <a href={link.href} class="block py-2 text-navy-100">{link.label}</a>
-      </li>
+  <ul id="mobile-menu" hidden class="lg:hidden px-5 pb-4">
+    {links.map((l) => (
+      <li><a href={l.href} aria-current={l.current} class="block py-3 text-snow aria-[current=page]:text-gold-300">{l.label}</a></li>
     ))}
-    <li class="border-t border-navy-700 mt-1 pt-1">
-      <LanguageSwitcher variant="block" />
-    </li>
-    <li>
-      <a href={waHref} class="block py-2 text-gold-300 font-semibold">
-        {t('nav.whatsapp')}
-      </a>
-    </li>
+    <li class="border-t border-white/10 pt-1"><LanguageSwitcher variant="block" /></li>
   </ul>
 </header>
 
 <script>
-  const toggle = document.getElementById('menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  toggle?.addEventListener('click', () => {
-    const isOpen = menu?.classList.toggle('hidden') === false;
-    toggle.setAttribute('aria-expanded', String(isOpen));
-    menu?.classList.toggle('flex', isOpen);
-  });
+  const toggle = document.getElementById('menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const open = (yes: boolean) => {
+    menu.hidden = !yes;
+    toggle.setAttribute('aria-expanded', String(yes));
+  };
+  toggle.addEventListener('click', () => open(menu.hidden));
+  menu.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && open(false));
 </script>

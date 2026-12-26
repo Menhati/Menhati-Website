@@ -4,6 +4,7 @@ major: "جميع التخصصات ما عدا الطب وطب الأسنان و�
 country: "رومانيا"
 awardValue: "إعفاء من الرسوم الدراسية + بدل شهري + سكن في السكن الجامعي (حسب التوفر) + سنة تحضيرية لتعلم اللغة الرومانية عند الحاجة"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "language"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 gpaMin: 70

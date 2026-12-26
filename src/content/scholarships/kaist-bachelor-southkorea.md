@@ -5,6 +5,7 @@ country: "كوريا الجنوبية"
 university: "معهد كوريا المتقدم للعلوم والتكنولوجيا (KAIST)"
 awardValue: "إعفاء كامل من الرسوم الدراسية لجميع الطلاب الدوليين المقبولين، تُمنح تلقائيًا دون تقديم طلب منفصل، بالإضافة إلى بدل معيشة شهري وتأمين صحي"
 fundingType: "fully-funded"
+covers: ["tuition", "stipend", "insurance"]
 degreeLevel: "bachelor"
 fieldCategories: ["علوم طبيعية وتطبيقية", "هندسة وتقنية المعلومات"]
 deadline: 2027-01-14

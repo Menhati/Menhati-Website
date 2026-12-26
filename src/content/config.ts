@@ -1,4 +1,5 @@
 import { defineCollection, z } from 'astro:content';
+import { coverKinds } from '../lib/scholarship';
 
 /**
  * Fields that must be filled in on an Arabic entry. English translations
@@ -47,6 +48,8 @@ const scholarships = defineCollection({
         .optional(),
       country: z.string().optional(),
       fundingType: z.enum(['fully-funded', 'partial']).optional(),
+      /** Short labels on the card. Only what the provider covers without conditions. */
+      covers: z.array(z.enum(coverKinds)).optional(),
       degreeLevel: z.enum(['bachelor', 'master', 'phd', 'diploma']).optional(),
       deadline: z.date().optional(),
 

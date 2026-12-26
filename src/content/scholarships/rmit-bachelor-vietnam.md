@@ -5,6 +5,7 @@ country: "فيتنام"
 university: "جامعة RMIT فيتنام (RMIT University Vietnam)"
 awardValue: "25% أو 50% من الرسوم الدراسية، تُصرف طوال مدة البرنامج بالكامل"
 fundingType: "partial"
+covers: ["discount"]
 degreeLevel: "bachelor"
 fieldCategories: ["جميع التخصصات"]
 gpaMin: 80

@@ -4,6 +4,7 @@ major: "العلوم الشرعية والدراسات الإسلامية وال
 country: "تركيا"
 awardValue: "منحة ممولة بالكامل تشمل الدراسة والإقامة وفق برامج المؤسسة"
 fundingType: "fully-funded"
+covers: ["tuition", "housing"]
 degreeLevel: "bachelor"
 fieldCategories: ["علوم شرعية ودراسات إسلامية"]
 deadline: 2026-02-28

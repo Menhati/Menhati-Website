@@ -11,42 +11,33 @@ const links = [
   { href: localizePath('/quiz', lang), label: t('nav.quiz') },
   { href: localizePath('/#how-it-works', lang), label: t('nav.how') },
 ];
-
-// Social labels are Arabic in site.ts; show English names on the English site.
-const socialLabelsEn: Record<string, string> = {
-  واتساب: 'WhatsApp',
-  تيليجرام: 'Telegram',
-  إنستغرام: 'Instagram',
-  فيسبوك: 'Facebook',
-  يوتيوب: 'YouTube',
-};
 ---
 
-<footer class="bg-navy-900 text-navy-100 mt-20">
+<footer class="pattern-side bg-night-950/70 mt-8 border-t border-white/10 text-snow-300">
   <div class="max-w-6xl mx-auto px-5 py-12 grid gap-10 md:grid-cols-3">
     <div>
       <div class="mb-4"><Logo height={38} /></div>
-      <p class="text-sm leading-relaxed text-navy-200 max-w-sm">
+      <p class="text-[0.9375rem] leading-[2] max-w-sm">
         {t('footer.tagline')}
       </p>
     </div>
 
     <div>
-      <p class="font-display font-bold text-sm text-white mb-3">{t('footer.quickLinks')}</p>
-      <ul class="space-y-2 text-sm">
+      <p class="font-semibold text-snow mb-3">{t('footer.quickLinks')}</p>
+      <ul class="space-y-1 text-[0.9375rem]">
         {links.map((l) => (
-          <li><a href={l.href} class="hover:text-gold-300 transition-colors">{l.label}</a></li>
+          <li><a href={l.href} class="inline-block py-1 hover:text-gold-300 transition-colors">{l.label}</a></li>
         ))}
       </ul>
     </div>
 
     <div>
-      <p class="font-display font-bold text-sm text-white mb-3">{t('footer.follow')}</p>
-      <ul class="space-y-2 text-sm">
+      <p class="font-semibold text-snow mb-3">{t('footer.follow')}</p>
+      <ul class="space-y-1 text-[0.9375rem]">
         {social.map((s) => (
           <li>
-            <a href={s.href} target="_blank" rel="noopener" class="hover:text-gold-300 transition-colors">
-              {lang === 'en' ? (socialLabelsEn[s.label] ?? s.label) : s.label}
+            <a href={s.href} target="_blank" rel="noopener" class="inline-block py-1 hover:text-gold-300 transition-colors">
+              {lang === 'en' ? s.labelEn : s.label}
             </a>
           </li>
         ))}
@@ -54,7 +45,7 @@ const socialLabelsEn: Record<string, string> = {
     </div>
   </div>
 
-  <div class="border-t border-navy-700 py-4 text-center text-xs text-navy-300">
+  <div class="border-t border-white/10 pt-5 pb-28 lg:pb-5 px-5 text-center text-sm">
     © {new Date().getFullYear()} {t('site.name')}. {t('footer.rights')}
   </div>
 </footer>

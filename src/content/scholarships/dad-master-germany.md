@@ -7,6 +7,7 @@ gpaMin: 3.0
 gpaScale: "4.0"
 awardValue: "تمويل كامل + بدل شهري 934 يورو"
 fundingType: "fully-funded"
+covers: ["stipend"]
 degreeLevel: "master"
 fieldCategories: ["هندسة وتقنية المعلومات"]
 deadline: 2026-10-15

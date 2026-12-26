@@ -31,15 +31,19 @@ export default {
           600: '#AF8533',
           700: '#96712A',
         },
+        // Night surfaces: page, card, raised card
+        night: { 950: '#060E1A', 900: '#0C182C', 800: '#101F38', 700: '#16294A' },
+        // Text on night: headings, body, quiet
+        snow: { DEFAULT: '#EAF0F8', 200: '#CBD6E6', 300: '#B4C3D8' },
+        // WhatsApp green marks one thing only: buttons that open a chat
+        wa: { DEFAULT: '#25D366', hover: '#4BE585', ink: '#04210F' },
         // Status
-        live: '#3E7A5C',
-        closing: '#B4542A',
-        paper: '#F7F6F2',
-        ink: '#1A1D22',
+        live: '#5FD39A',
+        closing: '#FF9B73',
       },
       fontFamily: {
-        display: ['Tajawal', 'sans-serif'],
-        body: ['Cairo', 'sans-serif'],
+        display: ['Alexandria', 'Tahoma', 'sans-serif'],
+        body: ['Alexandria', 'Tahoma', 'sans-serif'],
       },
     },
   },
