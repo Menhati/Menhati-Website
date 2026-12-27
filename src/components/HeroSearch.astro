@@ -1,0 +1,97 @@
+---
+/**
+ * The first thing to do on the site: search. A plain form, so it works before
+ * any script loads; the scholarships page reads its filters from the address.
+ */
+import Flag from './Flag.astro';
+import { countryName } from '../lib/flags';
+import { degreeLabelsByLang } from '../lib/scholarship';
+import { getLangFromUrl, localizePath, useTranslations } from '../lib/i18n';
+
+interface Props {
+  /** Shortcuts under the bar, as Arabic country names. */
+  countries: string[];
+}
+const { countries } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const list = localizePath('/scholarships', lang).replace(/\/?$/, '/');
+---
+
+<form action={list} role="search" class="bar">
+  <label class="words">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20.5 20.5-4.4-4.4" /></svg>
+    <span class="sr-only">{t('list.searchLabel')}</span>
+    <input type="search" name="q" placeholder={t('hero.searchPlaceholder')} autocomplete="off" enterkeyhint="search" />
+  </label>
+  <label class="level">
+    <span class="sr-only">{t('list.filterDegree')}</span>
+    <select name="degree">
+      <option value="any">{t('list.allDegrees')}</option>
+      {Object.entries(degreeLabelsByLang[lang]).map(([v, l]) => <option value={v}>{l}</option>)}
+    </select>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </label>
+  <button type="submit">{t('hero.search')}</button>
+</form>
+
+<ul class="quick">
+  <li><a href={`${list}?status=open`}><i></i>{t('hero.openNow')}</a></li>
+  {countries.map((c) => (
+    <li><a href={`${list}?country=${encodeURIComponent(c)}`}><Flag country={c} width={24} />{countryName(c, lang)}</a></li>
+  ))}
+</ul>
+
+<p class="mt-5 text-[0.9375rem] text-snow-300">
+  {t('hero.unsure')}
+  <a href={localizePath('/quiz', lang)} class="font-semibold text-gold-300 hover:text-gold-100 underline underline-offset-[6px] decoration-gold-300/40">{t('hero.quiz')}</a>
+</p>
+
+<style>
+  .bar {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
+    max-width: 47rem; margin-inline: auto; padding: 0.5rem; border-radius: 1.6rem;
+    background: #F6F9FF; color: #10213F; color-scheme: light; text-align: start;
+    box-shadow: 0 0 0 6px rgb(150 185 250 / 0.14), 0 26px 60px -18px rgb(0 0 0 / 0.75);
+    transition: box-shadow 0.25s;
+  }
+  .bar:focus-within { box-shadow: 0 0 0 6px rgb(222 187 104 / 0.38), 0 26px 60px -18px rgb(0 0 0 / 0.75); }
+  .bar :is(input, select) { background: none; border: 0; outline: 0; color: inherit; font: inherit; min-height: 3.5rem; }
+  .bar svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+
+  .words { display: flex; align-items: center; gap: 0.75rem; padding-inline: 1.1rem 0.75rem; }
+  .words svg { width: 1.45rem; color: #9A7426; }
+  .words input { width: 100%; min-width: 0; font-size: 1.0625rem; font-weight: 500; }
+  .words input::placeholder { color: #586985; opacity: 1; font-weight: 400; }
+  .words input::-webkit-search-cancel-button { display: none; }
+
+  .level { position: relative; border-inline-start: 1px solid #D3DCEB; }
+  .level select { appearance: none; cursor: pointer; font-size: 0.9375rem; font-weight: 600; padding-inline: 1.1rem 2.4rem; }
+  .level svg { position: absolute; inset-inline-end: 0.9rem; top: 50%; width: 1.05rem; translate: 0 -50%; pointer-events: none; color: #586985; }
+
+  .bar button {
+    min-height: 3.5rem; padding-inline: 2rem; border-radius: 1.15rem; font-weight: 700; font-size: 1.0625rem;
+    color: #10213F; background: linear-gradient(100deg, #D9B25A, #EBCF88); transition: filter 0.2s;
+  }
+  .bar button:hover { filter: brightness(1.07); }
+  .bar button:focus-visible { outline-color: #10213F; outline-offset: -5px; border-radius: 1.15rem; }
+
+  .quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.5rem; }
+  .quick a {
+    display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding-inline: 0.95rem; border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.16); background: rgb(12 26 52 / 0.65); font-size: 0.9375rem; font-weight: 500;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .quick a:hover { border-color: theme('colors.gold.300'); background: rgb(30 52 92 / 0.8); }
+  .quick i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: theme('colors.live'); }
+
+  @media (max-width: 640px) {
+    .bar { grid-template-columns: minmax(0, 1fr) auto; }
+    .words { grid-column: 1 / -1; border-bottom: 1px solid #D3DCEB; margin-bottom: 0.5rem; padding-inline: 0.85rem 0.5rem; }
+    .words input { font-size: 1rem; }
+    .level { border: 0; }
+    .level select { width: 100%; padding-inline: 0.85rem 2.4rem; }
+    .quick { flex-wrap: nowrap; justify-content: start; overflow-x: auto; margin-inline: -1.25rem; padding: 0.15rem 1.25rem; scrollbar-width: none; }
+    .quick a { white-space: nowrap; }
+  }
+</style>

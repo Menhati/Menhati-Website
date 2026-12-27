@@ -1,7 +1,7 @@
 ---
 /**
  * Floating WhatsApp button. It steps aside while a large WhatsApp button is on
- * screen, so there is always exactly one to press.
+ * screen, and at the top of the homepage, where the one in the top bar is enough.
  */
 import WhatsAppLink from './WhatsAppLink.astro';
 import { getLangFromUrl, useTranslations } from '../lib/i18n';
@@ -30,5 +30,5 @@ const t = useTranslations(getLangFromUrl(Astro.url));
     entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
     float.classList.toggle('away', seen.size > 0);
   });
-  document.querySelectorAll('[data-wa-main]').forEach((b) => watch.observe(b));
+  document.querySelectorAll('[data-wa-main], [data-float-away]').forEach((b) => watch.observe(b));
 </script>

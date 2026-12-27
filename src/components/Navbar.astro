@@ -1,7 +1,8 @@
 ---
 import Logo from './Logo.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import WhatsAppLink from './WhatsAppLink.astro';
+import { whatsappGlyph } from '../lib/logo';
+import { whatsappLink } from '../lib/site';
 import { canonicalPath, getLangFromUrl, useTranslations, localizePath } from '../lib/i18n';
 
 const lang = getLangFromUrl(Astro.url);
@@ -16,7 +17,7 @@ const links = [
 ].map((l) => ({ ...l, href: localizePath(l.to, lang), current: l.to === here ? ('page' as const) : undefined }));
 ---
 
-<header class="sticky top-0 z-40 bg-night-950/85 backdrop-blur-md border-b border-white/10">
+<header class="sticky top-0 z-40 bg-[#081426]/85 backdrop-blur-md border-b border-white/10">
   <nav class="max-w-6xl mx-auto flex items-center gap-3 px-5 py-3">
     <a href={localizePath('/', lang)} class="shrink-0 me-auto lg:me-8">
       <Logo height={44} />
@@ -30,9 +31,10 @@ const links = [
 
     <div class="hidden lg:block me-3"><LanguageSwitcher /></div>
 
-    <WhatsAppLink label={t('nav.whatsapp')} iconSize={20} class="!min-h-[2.75rem] !px-4 !rounded-xl text-[0.9375rem]">
+    <a href={whatsappLink(t('wa.general'))} target="_blank" rel="noopener" class="wa">
+      <span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={whatsappGlyph} /></svg></span>
       <span class="sm:hidden">{t('nav.whatsappShort')}</span><span class="max-sm:hidden">{t('nav.whatsapp')}</span>
-    </WhatsAppLink>
+    </a>
 
     <button id="menu-toggle" type="button" class="lg:hidden grid place-items-center w-11 h-11 -me-2" aria-label={t('nav.openMenu')} aria-expanded="false" aria-controls="mobile-menu">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
@@ -46,6 +48,28 @@ const links = [
     <li class="border-t border-white/10 pt-1"><LanguageSwitcher variant="block" /></li>
   </ul>
 </header>
+
+<style>
+  /* The only green in the bar: WhatsApp's symbol like a profile picture, and a glint that passes now and then */
+  .wa {
+    position: relative; overflow: hidden; display: flex; align-items: center; gap: 0.65rem; flex: none;
+    min-height: 2.9rem; padding-inline: 0.3rem 1.15rem; border-radius: 999px;
+    background: linear-gradient(100deg, #1FC45C, #4BEA86); color: theme('colors.wa.ink'); font-weight: 700; font-size: 0.9375rem; line-height: 1.2;
+    box-shadow: 0 8px 24px -8px rgb(37 211 102 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.45);
+    transition: box-shadow 0.25s, translate 0.25s;
+  }
+  .face { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: #fff; transition: rotate 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
+  .face svg { width: 1.5rem; fill: #1FBF5A; }
+  .wa::after {
+    content: ''; position: absolute; inset-block: 0; left: 0; width: 2.5rem;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+    transform: translateX(-4rem) skewX(-18deg); animation: glint 7s ease-in-out 1.5s infinite;
+  }
+  @keyframes glint { 0% { transform: translateX(-4rem) skewX(-18deg); } 14%, 100% { transform: translateX(18rem) skewX(-18deg); } }
+  .wa:hover { translate: 0 -1px; box-shadow: 0 12px 30px -8px rgb(37 211 102 / 0.95), inset 0 1px 0 rgb(255 255 255 / 0.45); }
+  .wa:hover .face { rotate: -12deg; }
+  .wa:focus-visible { border-radius: 999px; }
+</style>
 
 <script>
   const toggle = document.getElementById('menu-toggle')!;

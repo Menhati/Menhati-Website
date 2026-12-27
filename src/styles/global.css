@@ -18,8 +18,8 @@
   /* The night is never one flat colour: wide pools of light take turns down the page */
   body {
     background:
-      radial-gradient(ellipse 60rem 44rem at 96% 50%, rgb(38 84 168 / 0.34), transparent 70%) 0 100px / 100% 2200px repeat-y,
-      radial-gradient(ellipse 56rem 42rem at 4% 50%, rgb(24 92 122 / 0.32), transparent 70%) 0 1200px / 100% 2200px repeat-y,
+      radial-gradient(ellipse 60rem 44rem at 96% 50%, rgb(38 84 168 / 0.28), transparent 70%) 0 100px / 100% 2200px repeat-y,
+      radial-gradient(ellipse 56rem 42rem at 4% 50%, rgb(34 78 150 / 0.24), transparent 70%) 0 1200px / 100% 2200px repeat-y,
       linear-gradient(#081426, #0A1830);
   }
 
@@ -101,18 +101,18 @@
   .glow::before {
     width: min(1250px, 100%);
     height: 860px;
-    background: radial-gradient(closest-side, rgb(52 108 205 / 0.55), rgb(6 14 26 / 0));
+    background: radial-gradient(closest-side, rgb(52 108 205 / 0.48), rgb(6 14 26 / 0));
   }
   .glow::after {
     width: 100%;
     height: min(960px, 100%);
     background: url('/images/pattern.svg') center top / 120px;
-    opacity: 0.3;
+    opacity: 0.2;
     /* Quiet behind the words, clearest around them, gone at the edges */
     mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, rgb(0 0 0 / 0.22) 30%, #000 68%, transparent);
   }
 
-  @media (max-width: 640px) { .glow::after { background-size: 96px; opacity: 0.22; } }
+  @media (max-width: 640px) { .glow::after { background-size: 96px; opacity: 0.16; } }
 
   /* The same pattern coming in from one side of a section */
   .pattern-side { position: relative; isolation: isolate; }
@@ -123,7 +123,7 @@
     z-index: -1;
     pointer-events: none;
     background: url('/images/pattern.svg') center / 120px;
-    opacity: 0.24;
+    opacity: 0.18;
     mask-image: linear-gradient(to left, #000, transparent 45%);
   }
   [dir='ltr'] .pattern-side::before { mask-image: linear-gradient(to right, #000, transparent 45%); }

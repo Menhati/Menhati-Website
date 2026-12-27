@@ -6,6 +6,7 @@ import { countryName } from '../../lib/flags';
 import { byDeadline, degreeLabelsByLang, fieldCategories, fieldCategoryLabel, isOpen, statusOf } from '../../lib/scholarship';
 import { formatNumber, getLangFromUrl, useTranslations } from '../../lib/i18n';
 import { getScholarshipsFor, scholarshipPath } from '../../lib/content';
+import { alsoCalled, searchable } from '../../lib/search';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -18,20 +19,22 @@ const countries = [...new Set(all.map((s) => s.data.country))].sort((a, b) =>
   countryName(a, lang).localeCompare(countryName(b, lang), lang)
 );
 
-/** Lowercased blob used for client-side text matching. Includes the English
- *  country name so searching "Germany" works on the English site even while the
- *  entry's own fields are still Arabic. */
+/** What typed words are compared with. Country, level and fields are in both
+ *  languages, so "Germany" and «ألمانيا» both work on either site. */
 const haystack = (s: (typeof all)[number]) =>
-  [
+  searchable([
     s.data.title,
     s.data.university ?? '',
     s.data.country,
-    countryName(s.data.country, lang),
+    countryName(s.data.country, 'en'),
+    alsoCalled[s.data.country] ?? '',
+    degreeLabelsByLang.ar[s.data.degreeLevel],
+    degreeLabelsByLang.en[s.data.degreeLevel],
+    // One open to every subject is found by any subject, as in the field filter
+    ...(s.data.fieldCategories.includes('جميع التخصصات') ? fieldCategories : s.data.fieldCategories).flatMap((f) => [f, fieldCategoryLabel(f, 'en')]),
     s.data.major,
     s.data.awardValue,
-  ]
-    .join(' ')
-    .toLowerCase();
+  ].join(' '));
 ---
 
 <Layout title={t('list.title')} description={t('site.description')}>
@@ -170,6 +173,8 @@ const haystack = (s: (typeof all)[number]) =>
 </Layout>
 
 <script>
+  import { matchesSearch } from '../../lib/search';
+
   const search = document.getElementById('search') as HTMLInputElement;
   const selects = {
     country: document.getElementById('filter-country') as HTMLSelectElement,
@@ -207,7 +212,7 @@ const haystack = (s: (typeof all)[number]) =>
   }
 
   function apply() {
-    const q = search.value.trim().toLowerCase();
+    const q = search.value.trim();
     const country = selects.country.value;
     const degree = selects.degree.value;
     const field = selects.field.value;
@@ -224,7 +229,7 @@ const haystack = (s: (typeof all)[number]) =>
 
       const fields = (card.dataset.fields ?? '').split('|');
       const match =
-        (!q || (card.dataset.search ?? '').includes(q)) &&
+        (!q || matchesSearch(card.dataset.search ?? '', q)) &&
         (country === 'any' || card.dataset.country === country) &&
         (degree === 'any' || card.dataset.degree === degree) &&
         (field === 'any' || fields.includes(field) || fields.includes('جميع التخصصات')) &&
